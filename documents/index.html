@@ -242,7 +242,7 @@ async function openDoc(id){
     $('loading').remove();
     let avail=Math.min(window.innerHeight-230,900), pw=Math.round(avail*w/h);
     if(w>h){const sw=Math.min($('stage').clientWidth,1180);pw=sw;avail=Math.round(sw*h/w)}
-    flip=new St.PageFlip($('book'),{width:pw,height:Math.round(avail),size:'stretch',minWidth:240,maxWidth:pw*1.2,minHeight:320,maxHeight:Math.round(avail*1.2),showCover:false,usePortrait:true,mobileScrollSupport:true,maxShadowOpacity:.4,flippingTime:700});
+    flip=new St.PageFlip($('book'),{width:pw,height:Math.round(avail),size:'stretch',minWidth:(w>h?Math.round(pw*0.9):240),maxWidth:pw*1.2,minHeight:320,maxHeight:Math.round(avail*1.2),showCover:false,usePortrait:true,mobileScrollSupport:true,maxShadowOpacity:.4,flippingTime:700});
     flip.loadFromImages(imgs);
     const upd=()=>{const i=flip.getCurrentPageIndex(),n=flip.getPageCount();$('pg').textContent='Page '+(i+1)+' of '+n};
     flip.on('flip',upd);upd();$('nav').hidden=false;
